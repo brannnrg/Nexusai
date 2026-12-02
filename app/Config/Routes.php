@@ -1,0 +1,56 @@
+<?php
+
+/**
+ * Konfigurasi Routing Aplikasi NexusAI Token Store.
+ *
+ * Setiap rute dikelompokkan berdasarkan hak akses (middleware/filter):
+ * 1. Rute Publik   : dapat diakses siapa saja (halaman storefront utama).
+ * 2. Filter 'guest': hanya untuk pengunjung yang belum login (login & register).
+ * 3. Filter 'auth' : wajib login, baik role 'user' maupun 'admin'.
+ * 4. Filter 'role:admin': wajib login DAN memiliki role 'admin'.
+ */
+
+use CodeIgniter\Router\RouteCollection;
+
+/** @var RouteCollection $routes */
+
+// Halaman utama: storefront publik untuk tamu, otomatis redirect ke /dashboard jika sudah login
+$routes->get('/', 'Home::index');
+
+// Grup rute khusus tamu (pengguna yang sudah login akan diarahkan ke /dashboard oleh GuestFilter)
+$routes->group('', ['filter' => 'guest'], static function ($routes) {
+    $routes->get('login', 'Auth::login');       // Tampilkan form login
+    $routes->post('login', 'Auth::attempt');    // Proses verifikasi kredensial login
+    $routes->get('register', 'Auth::register'); // Tampilkan form pendaftaran akun
+    $routes->post('register', 'Auth::store');   // Simpan akun baru (role dipaksa 'user')
+});
+
+// Grup rute terautentikasi: dapat diakses oleh semua pengguna yang sudah login (Admin & User)
+$routes->group('', ['filter' => 'auth'], static function ($routes) {
+    $routes->post('logout', 'Auth::logout');     // Hapus sesi login (POST demi proteksi CSRF)
+    $routes->get('dashboard', 'Dashboard::index'); // Ringkasan KPI & aktivitas terbaru
+    $routes->get('produk', 'Produk::index');       // Daftar katalog paket token + pencarian/filter/sort
+    $routes->get('gallery', 'Gallery::index');     // Tampilan visual kartu spesimen model AI
+    $routes->get('about', 'About::index');         // Profil platform & daftar provider AI
+    $routes->get('pesanan', 'Pesanan::index');     // Riwayat pesanan & API key milik pengguna
+    $routes->post('pesanan/buat', 'Pesanan::buat'); // Buat pesanan baru & kurangi stok secara atomik
+});
+
+// Grup rute khusus Administrator: dilindungi AuthFilter + RoleFilter('admin')
+$routes->group('', ['filter' => ['auth', 'role:admin']], static function ($routes) {
+    // CRUD Produk Token AI
+    $routes->get('produk/tambah', 'Produk::tambah');        // Form tambah paket baru
+    $routes->post('produk/simpan', 'Produk::simpan');       // Validasi & simpan paket baru
+    $routes->get('produk/edit/(:num)', 'Produk::edit/$1');  // Form edit paket berdasarkan ID
+    $routes->post('produk/update/(:num)', 'Produk::update/$1'); // Validasi & perbarui paket
+    $routes->post('produk/hapus/(:num)', 'Produk::hapus/$1');   // Soft delete paket token
+    $routes->get('produk/export', 'Produk::exportCsv');         // Unduh seluruh katalog dalam format CSV
+
+    // Manajemen Pengguna (RBAC)
+    $routes->get('admin/pengguna', 'Admin\Pengguna::index');
+    $routes->post('admin/pengguna/(:num)/role', 'Admin\Pengguna::ubahRole/$1');
+
+    // Manajemen & Verifikasi Pesanan Pelanggan
+    $routes->get('admin/pesanan', 'Admin\Pesanan::index');
+    $routes->post('admin/pesanan/(:num)/status', 'Admin\Pesanan::ubahStatus/$1');
+});
