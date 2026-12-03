@@ -30,7 +30,7 @@ $isActive = static function (string $prefix) use ($path): bool {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/style.css?v=2') ?>">
 </head>
 <body>
 
@@ -46,9 +46,9 @@ $isActive = static function (string $prefix) use ($path): bool {
                 </a>
 
                 <div class="header-right">
-                    <a class="btn btn-subtle btn-sm" href="https://ergigibrani.my.id">&larr; ergigibrani.my.id</a>
+                    <a class="btn btn-subtle btn-sm" href="https://ergigibrani.my.id">&larr; <span class="hide-xs">ergigibrani.my.id</span><span class="show-xs">Profile</span></a>
                     <?php if ($role === 'admin' && ! $isActive('produk/tambah')): ?>
-                        <a class="btn btn-primary btn-sm" href="<?= site_url('produk/tambah') ?>">+ Tambah Paket</a>
+                        <a class="btn btn-primary btn-sm" href="<?= site_url('produk/tambah') ?>">+ <span class="hide-xs">Tambah Paket</span><span class="show-xs">Paket</span></a>
                     <?php endif ?>
 
                     <div class="user-pill" title="<?= esc($email) ?>">
@@ -336,9 +336,9 @@ $isActive = static function (string $prefix) use ($path): bool {
                 <span class="brand-slash">/</span>
                 <span class="brand-scope">Token Store</span>
             </a>
-            <div style="display:flex; align-items:center; gap:8px;">
-                <a class="btn btn-subtle btn-sm" href="https://ergigibrani.my.id">&larr; ergigibrani.my.id</a>
-                <a class="btn btn-secondary btn-sm" href="<?= site_url('/') ?>">Kembali ke Beranda</a>
+            <div style="display:flex; align-items:center; gap:6px;">
+                <a class="btn btn-subtle btn-sm" href="https://ergigibrani.my.id">&larr; <span class="hide-xs">ergigibrani.my.id</span><span class="show-xs">Profile</span></a>
+                <a class="btn btn-secondary btn-sm" href="<?= site_url('/') ?>"><span class="hide-xs">Kembali ke </span>Beranda</a>
             </div>
         </header>
 

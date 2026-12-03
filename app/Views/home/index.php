@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/style.css?v=2') ?>">
 </head>
 <body>
 
@@ -23,9 +23,9 @@
             </a>
 
             <div class="header-right">
-                <a class="btn btn-subtle btn-sm" href="https://ergigibrani.my.id">&larr; ergigibrani.my.id</a>
-                <a class="btn btn-subtle btn-sm" href="#katalog">Katalog</a>
-                <a class="btn btn-subtle btn-sm" href="#provider">Provider</a>
+                <a class="btn btn-subtle btn-sm" href="https://ergigibrani.my.id">&larr; <span class="hide-xs">ergigibrani.my.id</span><span class="show-xs">Profile</span></a>
+                <a class="btn btn-subtle btn-sm hide-sm" href="#katalog">Katalog</a>
+                <a class="btn btn-subtle btn-sm hide-sm" href="#provider">Provider</a>
                 <a class="btn btn-secondary btn-sm" href="<?= site_url('login') ?>">Masuk</a>
                 <a class="btn btn-primary btn-sm" href="<?= site_url('register') ?>">Daftar</a>
             </div>

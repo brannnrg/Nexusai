@@ -1407,21 +1407,208 @@ ul.pagination li.active span {
     }
 }
 
+.show-xs {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    .hide-sm {
+        display: none !important;
+    }
+}
+
 @media (max-width: 640px) {
-    .wrap {
-        padding: 0 16px;
+    html,
+    body {
+        overflow-x: hidden;
     }
 
+    .wrap {
+        padding: 0 14px;
+    }
+
+    .hide-xs {
+        display: none !important;
+    }
+
+    .show-xs {
+        display: inline !important;
+    }
+
+    /* Clean Mobile Header & Auth Topbar */
+    .header-top,
+    .auth-topbar {
+        height: 54px;
+        gap: 8px;
+    }
+
+    .auth-topbar {
+        padding: 0 14px;
+    }
+
+    .brand {
+        font-size: 14px;
+        gap: 7px;
+        flex-shrink: 0;
+    }
+
+    .brand-mark {
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+    }
+
+    .brand-slash,
+    .brand-scope,
+    .user-pill-name,
+    .user-pill {
+        display: none !important;
+    }
+
+    .header-right {
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .header-right .btn-sm,
+    .auth-topbar .btn-sm {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    /* Smooth Horizontal Scrollable Tab Bar */
+    .header-tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 2px;
+    }
+
+    .header-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tab-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 13px;
+        padding: 10px 10px;
+    }
+
+    /* Storefront Hero & Sections */
+    .store-hero {
+        padding: 28px 0 32px;
+    }
+
+    .store-headline {
+        font-size: 27px;
+        line-height: 1.15;
+    }
+
+    .store-lead {
+        font-size: 14px;
+    }
+
+    .page-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .page-actions .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    /* Page Header, Toolbars & Filter Bars */
+    .main-content {
+        padding: 20px 0 44px;
+    }
+
+    .page-header,
+    .section-head,
+    .toolbar,
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 10px;
+    }
+
+    .toolbar input,
+    .toolbar select,
+    .filter-bar input,
+    .filter-bar select {
+        width: 100%;
+    }
+
+    /* Clean Single-Column Grids & 2x2 Compact KPIs */
     .kpi-grid,
-    .kpi-grid.cols-3,
+    .kpi-grid.cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .kpi-card {
+        padding: 14px;
+    }
+
+    .kpi-value {
+        font-size: 20px;
+    }
+
+    .card-grid,
     .form-grid,
-    .mini-grid {
+    .mini-grid,
+    .drawer-spec-grid {
         grid-template-columns: 1fr;
     }
 
-    .user-pill-name,
-    .brand-slash,
-    .brand-scope {
-        display: none;
+    .token-card {
+        padding: 15px 16px;
+    }
+
+    /* Smooth Scrollable Tables */
+    .table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table.data-table thead th,
+    table.data-table tbody td {
+        padding: 10px 10px;
+        font-size: 12.5px;
+    }
+
+    /* Bottom-Sheet Inspector Drawer on Mobile */
+    .inspector-drawer {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 86vh;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        border-radius: 18px 18px 0 0;
+        transform: translateY(105%);
+    }
+
+    .inspector-drawer.open {
+        transform: translateY(0);
+    }
+
+    .drawer-header,
+    .drawer-body {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    /* Auth Box Mobile Padding */
+    .auth-center {
+        padding: 24px 14px;
+    }
+
+    .auth-card {
+        padding: 20px 18px;
     }
 }
