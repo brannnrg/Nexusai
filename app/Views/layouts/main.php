@@ -46,6 +46,7 @@ $isActive = static function (string $prefix) use ($path): bool {
                 </a>
 
                 <div class="header-right">
+                    <a class="btn btn-subtle btn-sm" href="https://ergigibrani.my.id">&larr; ergigibrani.my.id</a>
                     <?php if ($role === 'admin' && ! $isActive('produk/tambah')): ?>
                         <a class="btn btn-primary btn-sm" href="<?= site_url('produk/tambah') ?>">+ Tambah Paket</a>
                     <?php endif ?>
@@ -335,7 +336,10 @@ $isActive = static function (string $prefix) use ($path): bool {
                 <span class="brand-slash">/</span>
                 <span class="brand-scope">Token Store</span>
             </a>
-            <a class="btn btn-secondary btn-sm" href="<?= site_url('/') ?>">Kembali ke Beranda</a>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <a class="btn btn-subtle btn-sm" href="https://ergigibrani.my.id">&larr; ergigibrani.my.id</a>
+                <a class="btn btn-secondary btn-sm" href="<?= site_url('/') ?>">Kembali ke Beranda</a>
+            </div>
         </header>
 
         <main class="auth-center">
