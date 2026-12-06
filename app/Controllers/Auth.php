@@ -25,6 +25,106 @@ class Auth extends BaseController
         ]);
     }
 
+    /**
+     * Menghasilkan gambar CAPTCHA dinamis (SVG 200x56) dan menyimpan kodenya di session.
+     *
+     * Menggunakan karakter tanpa ambiguitas (tanpa 0/O, 1/I/L) + garis kurva & titik noise
+     * agar mudah dibaca manusia namun sulit dibaca bot/OCR sederhana, serta tidak bergantung
+     * pada ekstensi php-gd/font sistem di server.
+     */
+    public function captcha()
+    {
+        $charset = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+        $length  = 5;
+        $code    = '';
+        $maxIdx  = strlen($charset) - 1;
+
+        for ($i = 0; $i < $length; $i++) {
+            $code .= $charset[random_int(0, $maxIdx)];
+        }
+
+        // Simpan kode CAPTCHA + masa berlaku 5 menit di session (sekali pakai)
+        session()->set([
+            'captcha_code'    => $code,
+            'captcha_expires' => time() + 300,
+        ]);
+
+        // Bangun elemen noise (garis kurva acak + titik acak)
+        $noiseLines = '';
+        $lineColors = ['#52525B', '#71717A', '#3F3F46', '#A1A1AA'];
+        for ($i = 0; $i < 5; $i++) {
+            $x1 = random_int(0, 30);
+            $y1 = random_int(6, 50);
+            $cx = random_int(50, 150);
+            $cy = random_int(0, 56);
+            $x2 = random_int(170, 200);
+            $y2 = random_int(6, 50);
+            $col = $lineColors[$i % count($lineColors)];
+            $noiseLines .= sprintf(
+                '<path d="M%d %d Q%d %d %d %d" stroke="%s" stroke-width="1.4" fill="none" opacity="0.65"/>',
+                $x1,
+                $y1,
+                $cx,
+                $cy,
+                $x2,
+                $y2,
+                $col
+            );
+        }
+
+        $noiseDots = '';
+        for ($i = 0; $i < 28; $i++) {
+            $dx = random_int(4, 196);
+            $dy = random_int(4, 52);
+            $dr = random_int(1, 2);
+            $noiseDots .= sprintf(
+                '<circle cx="%d" cy="%d" r="%d" fill="#A1A1AA" opacity="0.35"/>',
+                $dx,
+                $dy,
+                $dr
+            );
+        }
+
+        // Bangun 5 karakter CAPTCHA dengan rotasi, posisi Y, dan ukuran bervariasi
+        $charsSvg   = '';
+        $charColors = ['#FAFAFA', '#E4E4E7', '#F4F4F5', '#D4D4D8', '#FFFFFF'];
+        for ($i = 0; $i < $length; $i++) {
+            $ch   = $code[$i];
+            $x    = 26 + ($i * 35) + random_int(-3, 3);
+            $y    = random_int(35, 43);
+            $rot  = random_int(-18, 18);
+            $size = random_int(24, 29);
+            $col  = $charColors[$i % count($charColors)];
+            $charsSvg .= sprintf(
+                '<text x="%d" y="%d" fill="%s" font-family="JetBrains Mono, Consolas, monospace" font-size="%d" font-weight="700" transform="rotate(%d %d %d)">%s</text>',
+                $x,
+                $y,
+                $col,
+                $size,
+                $rot,
+                $x,
+                $y,
+                $ch
+            );
+        }
+
+        $svg = <<<SVG
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="56" viewBox="0 0 200 56">
+  <rect width="200" height="56" rx="8" fill="#18181B"/>
+  <path d="M0 18 H200 M0 38 H200 M50 0 V56 M100 0 V56 M150 0 V56" stroke="#27272A" stroke-width="1"/>
+  {$noiseDots}
+  {$noiseLines}
+  {$charsSvg}
+</svg>
+SVG;
+
+        return $this->response
+            ->setHeader('Content-Type', 'image/svg+xml')
+            ->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->setHeader('Pragma', 'no-cache')
+            ->setBody($svg);
+    }
+
     /** Memproses upaya login pengguna dari form POST /login. */
     public function attempt()
     {
@@ -36,7 +136,7 @@ class Auth extends BaseController
                 ->with('error', 'Terlalu banyak percobaan. Coba lagi dalam ' . $throttler->getTokenTime() . ' detik.');
         }
 
-        // 2. Validasi format email dan keberadaan password sebelum mengakses database
+        // 2. Validasi format email, keberadaan password, dan kode CAPTCHA sebelum mengakses database
         $rules = [
             'email' => [
                 'label'  => 'Email',
@@ -53,11 +153,29 @@ class Auth extends BaseController
                     'required' => '{field} wajib diisi.',
                 ],
             ],
+            'captcha' => [
+                'label'  => 'Kode CAPTCHA',
+                'rules'  => 'required',
+                'errors' => [
+                    'required' => '{field} wajib diisi.',
+                ],
+            ],
         ];
 
         if (! $this->validate($rules)) {
             return redirect()->to('/login')->withInput()
                 ->with('errors', $this->validator->getErrors());
+        }
+
+        // 2b. Verifikasi kode CAPTCHA dari session (sekali pakai untuk cegah replay attack)
+        $inputCaptcha   = strtoupper(trim((string) $this->request->getPost('captcha')));
+        $sessionCaptcha = (string) session()->get('captcha_code');
+        $captchaExpires = (int) session()->get('captcha_expires');
+        session()->remove(['captcha_code', 'captcha_expires']);
+
+        if ($sessionCaptcha === '' || time() > $captchaExpires || ! hash_equals($sessionCaptcha, $inputCaptcha)) {
+            return redirect()->to('/login')->withInput()
+                ->with('error', 'Kode CAPTCHA salah atau kedaluwarsa. Silakan masukkan kode baru.');
         }
 
         // 3. Cari user berdasarkan email lalu cocokkan password terhadap hash bcrypt di database

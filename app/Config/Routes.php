@@ -20,7 +20,8 @@ $routes->get('/', 'Home::index');
 // Grup rute khusus tamu (pengguna yang sudah login akan diarahkan ke /dashboard oleh GuestFilter)
 $routes->group('', ['filter' => 'guest'], static function ($routes) {
     $routes->get('login', 'Auth::login');       // Tampilkan form login
-    $routes->post('login', 'Auth::attempt');    // Proses verifikasi kredensial login
+    $routes->post('login', 'Auth::attempt');    // Proses verifikasi kredensial login + CAPTCHA
+    $routes->get('captcha', 'Auth::captcha');   // Generate gambar CAPTCHA dinamis (SVG)
     $routes->get('register', 'Auth::register'); // Tampilkan form pendaftaran akun
     $routes->post('register', 'Auth::store');   // Simpan akun baru (role dipaksa 'user')
 });

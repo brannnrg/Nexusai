@@ -1612,3 +1612,32 @@ ul.pagination li.active span {
         padding: 20px 18px;
     }
 }
+
+/* ==========================================================================
+   IMAGE CAPTCHA (LOGIN VERIFICATION)
+   ========================================================================== */
+
+.captcha-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.captcha-img {
+    width: 200px;
+    height: 56px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: #18181B;
+    display: block;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.captcha-reload {
+    height: 56px;
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+}
