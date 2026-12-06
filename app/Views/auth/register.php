@@ -16,7 +16,7 @@
 
     <div class="field">
         <label for="email">Email</label>
-        <input id="email" type="email" name="email" value="<?= esc(old('email')) ?>" placeholder="nama@domain.com" required autocomplete="email">
+        <input id="email" type="email" name="email" value="<?= esc(old('email')) ?>" placeholder="Email" required autocomplete="email">
     </div>
 
     <div class="field">
