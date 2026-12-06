@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_url('css/style.css?v=2') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/style.css?v=3') ?>">
 </head>
 <body>
 
@@ -90,6 +90,12 @@
         <div class="card-grid" style="margin-top:16px;">
             <?php foreach ($featured as $p): ?>
                 <article class="token-card">
+                    <?php if (! empty($p['foto'])): ?>
+                        <img class="token-card-img"
+                             src="<?= base_url('uploads/produk_token/' . $p['foto']) ?>"
+                             alt="<?= esc($p['nama_paket']) ?>">
+                    <?php endif ?>
+
                     <div class="token-card-top">
                         <span class="token-provider"><?= esc($p['provider']) ?></span>
                         <span class="badge-code"><?= esc($p['kode_token']) ?></span>

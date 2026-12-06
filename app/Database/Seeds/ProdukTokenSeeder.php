@@ -30,6 +30,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '1.000.000 Token API',
                 'harga'       => 385000,
                 'stok'        => 12,
+                'foto'        => 'claude.svg',
             ],
             [
                 'kategori_id' => $claude,
@@ -38,6 +39,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '2.000.000 Token API',
                 'harga'       => 340000,
                 'stok'        => 3,
+                'foto'        => 'claude.svg',
             ],
             [
                 'kategori_id' => $claude,
@@ -46,6 +48,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '2.000.000 Token API',
                 'harga'       => 225000,
                 'stok'        => 24,
+                'foto'        => 'claude.svg',
             ],
             [
                 'kategori_id' => $gemini,
@@ -54,6 +57,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '2.000.000 Token API',
                 'harga'       => 310000,
                 'stok'        => 15,
+                'foto'        => 'gemini.svg',
             ],
             [
                 'kategori_id' => $gemini,
@@ -62,6 +66,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '3.000.000 Token API',
                 'harga'       => 260000,
                 'stok'        => 4,
+                'foto'        => 'gemini.svg',
             ],
             [
                 'kategori_id' => $gemini,
@@ -70,6 +75,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '5.000.000 Token API',
                 'harga'       => 120000,
                 'stok'        => 30,
+                'foto'        => 'gemini.svg',
             ],
             [
                 'kategori_id' => $openai,
@@ -78,6 +84,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '2.000.000 Token API',
                 'harga'       => 330000,
                 'stok'        => 18,
+                'foto'        => 'openai.svg',
             ],
             [
                 'kategori_id' => $openai,
@@ -86,6 +93,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '2.000.000 Token API',
                 'harga'       => 295000,
                 'stok'        => 14,
+                'foto'        => 'openai.svg',
             ],
             [
                 'kategori_id' => $openai,
@@ -94,6 +102,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '5.000.000 Token API',
                 'harga'       => 175000,
                 'stok'        => 25,
+                'foto'        => 'openai.svg',
             ],
             [
                 'kategori_id' => $kimi,
@@ -102,6 +111,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '2.000.000 Token API',
                 'harga'       => 185000,
                 'stok'        => 2,
+                'foto'        => 'kimi.svg',
             ],
             [
                 'kategori_id' => $kimi,
@@ -110,6 +120,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '5.000.000 Token API',
                 'harga'       => 390000,
                 'stok'        => 10,
+                'foto'        => 'kimi.svg',
             ],
             [
                 'kategori_id' => $kimi,
@@ -118,6 +129,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '3.000.000 Token API',
                 'harga'       => 145000,
                 'stok'        => 22,
+                'foto'        => 'kimi.svg',
             ],
             [
                 'kategori_id' => $deepseek,
@@ -126,6 +138,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '2.000.000 Token API',
                 'harga'       => 95000,
                 'stok'        => 28,
+                'foto'        => 'deepseek.svg',
             ],
             [
                 'kategori_id' => $deepseek,
@@ -134,6 +147,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '5.000.000 Token API',
                 'harga'       => 65000,
                 'stok'        => 40,
+                'foto'        => 'deepseek.svg',
             ],
             [
                 'kategori_id' => $deepseek,
@@ -142,6 +156,7 @@ class ProdukTokenSeeder extends Seeder
                 'kuota_token' => '3.000.000 Token API',
                 'harga'       => 110000,
                 'stok'        => 3,
+                'foto'        => 'qwen.svg',
             ],
         ];
 
