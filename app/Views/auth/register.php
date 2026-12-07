@@ -16,17 +16,17 @@
 
     <div class="field">
         <label for="email">Email</label>
-        <input id="email" type="email" name="email" value="<?= esc(old('email')) ?>" placeholder="Email" required autocomplete="email">
+        <input id="email" type="email" name="email" value="<?= esc(old('email')) ?>" required autocomplete="email">
     </div>
 
     <div class="field">
         <label for="password">Password (min. 8 karakter)</label>
-        <input id="password" type="password" name="password" placeholder="Minimal 8 karakter" required autocomplete="new-password">
+        <input id="password" type="password" name="password" required autocomplete="new-password">
     </div>
 
     <div class="field">
         <label for="password_confirm">Konfirmasi Password</label>
-        <input id="password_confirm" type="password" name="password_confirm" placeholder="Ulangi password" required autocomplete="new-password">
+        <input id="password_confirm" type="password" name="password_confirm" required autocomplete="new-password">
     </div>
 
     <button type="submit" class="btn btn-primary btn-block" style="margin-top:4px;">Daftar</button>

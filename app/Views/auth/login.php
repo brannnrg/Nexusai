@@ -11,12 +11,12 @@
 
     <div class="field">
         <label for="email">Email</label>
-        <input id="email" type="email" name="email" value="<?= esc(old('email')) ?>" placeholder="Email" required autocomplete="email">
+        <input id="email" type="email" name="email" value="<?= esc(old('email')) ?>" required autocomplete="email">
     </div>
 
     <div class="field">
         <label for="password">Password</label>
-        <input id="password" type="password" name="password" placeholder="Masukkan password" required autocomplete="current-password">
+        <input id="password" type="password" name="password" required autocomplete="current-password">
     </div>
 
     <div class="field">
