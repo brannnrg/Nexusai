@@ -1615,6 +1615,52 @@ ul.pagination li.active span {
     .auth-card {
         padding: 20px 18px;
     }
+
+    /* Clean wrapping for quickstart terminal & Provider table on 390px mobile */
+    .store-terminal pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-x: hidden;
+        font-size: 11.5px;
+    }
+
+    #provider table.data-table {
+        min-width: 0;
+        width: 100%;
+    }
+
+    #provider .col-no {
+        display: none;
+    }
+
+    #provider table.data-table thead th,
+    #provider table.data-table tbody td {
+        padding: 10px 8px;
+        font-size: 12px;
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+
+    #provider table.data-table thead th {
+        white-space: nowrap;
+    }
+}
+
+.tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    margin-left: 5px;
+    border-radius: 999px;
+    background: #DC2626;
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1;
 }
 
 /* ==========================================================================

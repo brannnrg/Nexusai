@@ -110,10 +110,32 @@ class Produk extends BaseController
         return $nama;
     }
 
-    /** Menghapus file foto lama dari disk saat foto produk diganti oleh Admin. */
-    private function hapusFile(?string $nama): void
+    /** Logo bawaan provider AI yang dipakai bersama oleh banyak produk (jangan dihapus dari disk). */
+    private const LOGO_BAWAAN = [
+        'claude.svg',
+        'gemini.svg',
+        'openai.svg',
+        'kimi.svg',
+        'deepseek.svg',
+        'qwen.svg',
+    ];
+
+    /** Menghapus file foto lama dari disk saat foto produk diganti, kecuali logo bawaan/bersama. */
+    private function hapusFile(?string $nama, ?int $kecualiId = null): void
     {
-        if ($nama && is_file(FCPATH . self::FOLDER_FOTO . $nama)) {
+        if (! $nama || in_array($nama, self::LOGO_BAWAAN, true)) {
+            return;
+        }
+
+        $query = (new ProdukTokenModel())->withDeleted()->where('foto', $nama);
+        if ($kecualiId !== null) {
+            $query->where('id !=', $kecualiId);
+        }
+        if ($query->countAllResults() > 0) {
+            return;
+        }
+
+        if (is_file(FCPATH . self::FOLDER_FOTO . $nama)) {
             unlink(FCPATH . self::FOLDER_FOTO . $nama);
         }
     }
@@ -240,10 +262,10 @@ class Produk extends BaseController
             'stok',
         ]);
 
-        // Jika Admin mengunggah foto baru, hapus file lama agar tidak menumpuk di server
+        // Jika Admin mengunggah foto baru, hapus file lama (jika bukan logo bawaan/bersama)
         $fotoBaru = $this->simpanFoto();
         if ($fotoBaru !== null) {
-            $this->hapusFile($produk['foto'] ?? null);
+            $this->hapusFile($produk['foto'] ?? null, (int) $id);
             $data['foto'] = $fotoBaru;
         }
 

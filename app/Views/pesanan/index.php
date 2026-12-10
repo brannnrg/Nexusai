@@ -50,12 +50,13 @@
                 <th>Total</th>
                 <th>Status</th>
                 <th>API Key Voucher</th>
+                <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
             <?php if (empty($orders)): ?>
                 <tr>
-                    <td colspan="6" class="empty-state">
+                    <td colspan="7" class="empty-state">
                         Belum ada pesanan. Buka <a href="<?= site_url('produk') ?>"><strong>Produk Token</strong></a> untuk membuat pesanan pertama Anda.
                     </td>
                 </tr>
@@ -100,6 +101,17 @@
                             <?php else: ?>
                                 <span class="muted">-</span>
                             <?php endif ?>
+                        </td>
+                        <td>
+                            <div class="cell-actions">
+                                <a class="btn btn-secondary btn-sm" href="<?= site_url('pesanan/' . $o['id'] . '/invoice') ?>">Invoice</a>
+                                <?php if ($o['status'] === 'pending'): ?>
+                                    <form action="<?= site_url('pesanan/' . $o['id'] . '/batal') ?>" method="post" style="margin:0;" onsubmit="return confirm('Batalkan pesanan <?= esc($o['kode_invoice']) ?>?')">
+                                        <?= csrf_field() ?>
+                                        <button type="submit" class="btn btn-danger-ghost btn-sm">Batalkan</button>
+                                    </form>
+                                <?php endif ?>
+                            </div>
                         </td>
                     </tr>
                 <?php endforeach ?>

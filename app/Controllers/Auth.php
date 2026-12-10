@@ -245,11 +245,27 @@ SVG;
                 'rules'  => 'required|matches[password]',
                 'errors' => $pesan,
             ],
+            'captcha' => [
+                'label'  => 'Kode CAPTCHA',
+                'rules'  => 'required',
+                'errors' => $pesan,
+            ],
         ];
 
         if (! $this->validate($rules)) {
             return redirect()->back()->withInput()
                 ->with('errors', $this->validator->getErrors());
+        }
+
+        // Verifikasi kode CAPTCHA sekali pakai agar bot tidak bisa spam pendaftaran
+        $inputCaptcha   = strtoupper(trim((string) $this->request->getPost('captcha')));
+        $sessionCaptcha = (string) session()->get('captcha_code');
+        $captchaExpires = (int) session()->get('captcha_expires');
+        session()->remove(['captcha_code', 'captcha_expires']);
+
+        if ($sessionCaptcha === '' || time() > $captchaExpires || ! hash_equals($sessionCaptcha, $inputCaptcha)) {
+            return redirect()->back()->withInput()
+                ->with('error', 'Kode CAPTCHA salah atau kedaluwarsa. Silakan masukkan kode baru.');
         }
 
         // Password otomatis di-hash oleh callback beforeInsert di UserModel

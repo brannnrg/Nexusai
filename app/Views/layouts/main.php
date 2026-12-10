@@ -30,7 +30,7 @@ $isActive = static function (string $prefix) use ($path): bool {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_url('css/style.css?v=3') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/style.css?v=4') ?>">
 </head>
 <body>
 
@@ -72,11 +72,19 @@ $isActive = static function (string $prefix) use ($path): bool {
                     <a class="tab-link <?= $isActive('produk') ? 'active' : '' ?>" href="<?= site_url('produk') ?>">Produk Token</a>
                     <a class="tab-link <?= $isActive('gallery') ? 'active' : '' ?>" href="<?= site_url('gallery') ?>">Gallery</a>
                     <a class="tab-link <?= $isActive('pesanan') ? 'active' : '' ?>" href="<?= site_url('pesanan') ?>">Pesanan Saya</a>
+                    <a class="tab-link <?= $isActive('profil') ? 'active' : '' ?>" href="<?= site_url('profil') ?>">Profil</a>
                     <a class="tab-link <?= $isActive('about') ? 'active' : '' ?>" href="<?= site_url('about') ?>">About</a>
 
                     <?php if ($role === 'admin'): ?>
+                        <?php $pendingBadge = (new \App\Models\PesananTokenModel())->where('status', 'pending')->countAllResults(); ?>
                         <span class="tab-divider" aria-hidden="true"></span>
-                        <a class="tab-link <?= $isActive('admin/pesanan') ? 'active' : '' ?>" href="<?= site_url('admin/pesanan') ?>">Kelola Pesanan</a>
+                        <a class="tab-link <?= $isActive('admin/pesanan') ? 'active' : '' ?>" href="<?= site_url('admin/pesanan') ?>">
+                            Kelola Pesanan
+                            <?php if ($pendingBadge > 0): ?>
+                                <span class="tab-badge"><?= esc($pendingBadge) ?></span>
+                            <?php endif ?>
+                        </a>
+                        <a class="tab-link <?= $isActive('admin/kategori') ? 'active' : '' ?>" href="<?= site_url('admin/kategori') ?>">Kelola Kategori</a>
                         <a class="tab-link <?= $isActive('admin/pengguna') ? 'active' : '' ?>" href="<?= site_url('admin/pengguna') ?>">Kelola Pengguna</a>
                     <?php endif ?>
                 </nav>
@@ -338,7 +346,7 @@ $isActive = static function (string $prefix) use ($path): bool {
             </a>
             <div style="display:flex; align-items:center; gap:6px;">
                 <a class="btn btn-subtle btn-sm" href="https://ergigibrani.my.id">&larr; <span class="hide-xs">ergigibrani.my.id</span><span class="show-xs">Profile</span></a>
-                <a class="btn btn-secondary btn-sm" href="<?= site_url('/') ?>"><span class="hide-xs">Kembali ke </span>Beranda</a>
+                <a class="btn btn-secondary btn-sm" href="<?= site_url('/') ?>"><span><span class="hide-xs">Kembali ke </span>Beranda</span></a>
             </div>
         </header>
 

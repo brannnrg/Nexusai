@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_url('css/style.css?v=3') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/style.css?v=4') ?>">
 </head>
 <body>
 
@@ -134,7 +134,7 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th style="width:64px;">No</th>
+                        <th class="col-no" style="width:64px;">No</th>
                         <th>Provider</th>
                         <th>Kategori Seri Model</th>
                         <th style="width:130px;">Status</th>
@@ -143,7 +143,7 @@
                 <tbody>
                     <?php $i = 1; foreach ($kategori as $k): ?>
                         <tr>
-                            <td class="cell-mono"><?= $i++ ?></td>
+                            <td class="cell-mono col-no"><?= $i++ ?></td>
                             <td class="cell-title"><?= esc($k['provider']) ?></td>
                             <td><?= esc($k['nama_kategori']) ?></td>
                             <td><span class="badge badge-ok"><span class="dot dot-ok"></span> Tersedia</span></td>

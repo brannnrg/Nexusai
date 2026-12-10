@@ -33,8 +33,13 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('produk', 'Produk::index');       // Daftar katalog paket token + pencarian/filter/sort
     $routes->get('gallery', 'Gallery::index');     // Tampilan visual kartu spesimen model AI
     $routes->get('about', 'About::index');         // Profil platform & daftar provider AI
-    $routes->get('pesanan', 'Pesanan::index');     // Riwayat pesanan & API key milik pengguna
-    $routes->post('pesanan/buat', 'Pesanan::buat'); // Buat pesanan baru & kurangi stok secara atomik
+    $routes->get('pesanan', 'Pesanan::index');              // Riwayat pesanan & API key milik pengguna
+    $routes->post('pesanan/buat', 'Pesanan::buat');         // Buat pesanan baru & kurangi stok secara atomik
+    $routes->post('pesanan/(:num)/batal', 'Pesanan::batal/$1');     // Batalkan pesanan pending milik sendiri
+    $routes->get('pesanan/(:num)/invoice', 'Pesanan::invoice/$1');  // Cetak / Save PDF invoice transaksi
+    $routes->get('profil', 'Profil::index');                // Halaman profil & ganti password pengguna
+    $routes->post('profil/update', 'Profil::update');       // Perbarui nama tampilan akun
+    $routes->post('profil/password', 'Profil::password');   // Ubah password dengan verifikasi password lama
 });
 
 // Grup rute khusus Administrator: dilindungi AuthFilter + RoleFilter('admin')
@@ -46,6 +51,12 @@ $routes->group('', ['filter' => ['auth', 'role:admin']], static function ($route
     $routes->post('produk/update/(:num)', 'Produk::update/$1'); // Validasi & perbarui paket
     $routes->post('produk/hapus/(:num)', 'Produk::hapus/$1');   // Soft delete paket token
     $routes->get('produk/export', 'Produk::exportCsv');         // Unduh seluruh katalog dalam format CSV
+
+    // CRUD Kategori & Provider AI
+    $routes->get('admin/kategori', 'Admin\Kategori::index');
+    $routes->post('admin/kategori/simpan', 'Admin\Kategori::simpan');
+    $routes->post('admin/kategori/(:num)/update', 'Admin\Kategori::update/$1');
+    $routes->post('admin/kategori/(:num)/hapus', 'Admin\Kategori::hapus/$1');
 
     // Manajemen Pengguna (RBAC)
     $routes->get('admin/pengguna', 'Admin\Pengguna::index');
