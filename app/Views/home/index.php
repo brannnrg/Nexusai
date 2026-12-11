@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_url('css/style.css?v=4') ?>">
+    <link rel="stylesheet" href="<?= base_url('css/style.css?v=5') ?>">
 </head>
 <body>
 
@@ -46,31 +46,6 @@
                 <div class="page-actions">
                     <a class="btn btn-primary" href="<?= site_url('register') ?>">Buat Akun &amp; Pesan</a>
                     <a class="btn btn-secondary" href="<?= site_url('login') ?>">Masuk ke Konsol</a>
-                </div>
-            </div>
-
-            <div class="store-terminal">
-                <div class="terminal-bar">
-                    <span class="terminal-dots"><span></span><span></span><span></span></span>
-                    <span>quickstart.sh</span>
-                </div>
-<pre><code>$ curl -X POST https://api.nexusai.local/v1/chat \
-  -H "Authorization: Bearer nx_live_..." \
-  -H "Content-Type: application/json" \
-  -d '{"model": "CLD-FBL52-MAX", "prompt": "Halo"}'</code></pre>
-                <div class="store-stats-row">
-                    <div class="store-stat-cell">
-                        <span class="store-stat-k">Paket Aktif</span>
-                        <span class="store-stat-v"><?= esc($totalProduk) ?></span>
-                    </div>
-                    <div class="store-stat-cell">
-                        <span class="store-stat-k">Provider AI</span>
-                        <span class="store-stat-v"><?= esc($totalKategori) ?></span>
-                    </div>
-                    <div class="store-stat-cell">
-                        <span class="store-stat-k">Mata Uang</span>
-                        <span class="store-stat-v">IDR</span>
-                    </div>
                 </div>
             </div>
         </div>
