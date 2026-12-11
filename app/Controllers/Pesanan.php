@@ -124,10 +124,17 @@ class Pesanan extends BaseController
         $db = \Config\Database::connect();
         $db->transStart();
 
-        $model->update($id, [
-            'status'          => 'batal',
-            'api_key_voucher' => null,
-        ]);
+        // Kunci status secara atomik agar klik ganda tidak pernah mengembalikan stok dua kali
+        $db->query(
+            'UPDATE pesanan_token SET status = ?, api_key_voucher = NULL, updated_at = NOW() WHERE id = ? AND user_id = ? AND status = ?',
+            ['batal', $id, $userId, 'pending']
+        );
+
+        if ($db->affectedRows() !== 1) {
+            $db->transRollback();
+
+            return redirect()->back()->with('error', 'Pesanan sudah diproses atau dibatalkan sebelumnya.');
+        }
 
         $db->query(
             'UPDATE produk_token SET stok = stok + ? WHERE id = ?',

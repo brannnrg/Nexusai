@@ -63,22 +63,24 @@ class Pesanan extends BaseController
         $produkModel = new ProdukTokenModel();
         $produk      = $produkModel->withDeleted()->find($pesanan['produk_id']);
 
-        // Kasus 1: Pesanan dibatalkan -> kembalikan stok lisensi ke katalog
+        // Kasus 1: Pesanan dibatalkan -> kembalikan stok lisensi secara atomik (tetap aman meski produk di-soft-delete)
         if ($statusBaru === 'batal' && $statusLama !== 'batal' && $produk) {
-            $produkModel->update($produk['id'], [
-                'stok' => (int) $produk['stok'] + (int) $pesanan['jumlah'],
-            ]);
+            $db->query(
+                'UPDATE produk_token SET stok = stok + ? WHERE id = ?',
+                [(int) $pesanan['jumlah'], (int) $produk['id']]
+            );
         }
 
-        // Kasus 2: Pesanan yang sebelumnya dibatalkan diaktifkan kembali -> potong stok ulang jika mencukupi
+        // Kasus 2: Pesanan yang sebelumnya dibatalkan diaktifkan kembali -> potong stok secara atomik
         if ($statusLama === 'batal' && $statusBaru !== 'batal' && $produk) {
-            if ((int) $produk['stok'] < (int) $pesanan['jumlah']) {
+            $db->query(
+                'UPDATE produk_token SET stok = stok - ? WHERE id = ? AND stok >= ?',
+                [(int) $pesanan['jumlah'], (int) $produk['id'], (int) $pesanan['jumlah']]
+            );
+            if ($db->affectedRows() !== 1) {
                 $db->transRollback();
                 return redirect()->back()->with('error', 'Stok tidak mencukupi untuk mengaktifkan kembali pesanan ini.');
             }
-            $produkModel->update($produk['id'], [
-                'stok' => (int) $produk['stok'] - (int) $pesanan['jumlah'],
-            ]);
         }
 
         // Terbitkan API key voucher saat disetujui; cabut voucher bila dibatalkan

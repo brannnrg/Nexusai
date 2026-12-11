@@ -99,6 +99,9 @@
                         </td>
                         <td>
                             <div class="cell-actions">
+                                <a class="btn btn-secondary btn-sm"
+                                   href="<?= site_url('pesanan/' . $o['id'] . '/invoice') ?>"
+                                   target="_blank" rel="noopener">Invoice</a>
                                 <?php if ($o['status'] !== 'selesai'): ?>
                                     <form action="<?= site_url('admin/pesanan/' . $o['id'] . '/status') ?>" method="post" style="display:inline">
                                         <?= csrf_field() ?>

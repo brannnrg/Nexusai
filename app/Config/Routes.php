@@ -58,9 +58,11 @@ $routes->group('', ['filter' => ['auth', 'role:admin']], static function ($route
     $routes->post('admin/kategori/(:num)/update', 'Admin\Kategori::update/$1');
     $routes->post('admin/kategori/(:num)/hapus', 'Admin\Kategori::hapus/$1');
 
-    // Manajemen Pengguna (RBAC)
+    // Manajemen Pengguna (RBAC — CRUD lengkap: Lihat, Tambah, Ubah Role, Hapus)
     $routes->get('admin/pengguna', 'Admin\Pengguna::index');
+    $routes->post('admin/pengguna/simpan', 'Admin\Pengguna::simpan');
     $routes->post('admin/pengguna/(:num)/role', 'Admin\Pengguna::ubahRole/$1');
+    $routes->post('admin/pengguna/(:num)/hapus', 'Admin\Pengguna::hapus/$1');
 
     // Manajemen & Verifikasi Pesanan Pelanggan
     $routes->get('admin/pesanan', 'Admin\Pesanan::index');
