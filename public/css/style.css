@@ -876,6 +876,36 @@ table.data-table tbody tr:hover td {
     align-items: start;
 }
 
+.form-layout.form-layout-wide {
+    grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+.inline-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.inline-form input[type="text"] {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    min-width: 0;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.inline-form input[type="text"]:focus {
+    outline: none;
+    border-color: var(--text);
+    box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.08);
+}
+
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1407,6 +1437,7 @@ ul.pagination li.active span {
 
     .store-hero-grid,
     .form-layout,
+    .form-layout.form-layout-wide,
     .about-grid {
         grid-template-columns: 1fr;
     }

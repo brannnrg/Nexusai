@@ -11,7 +11,7 @@
     </div>
 </div>
 
-<div class="form-layout">
+<div class="form-layout form-layout-wide">
     <div class="card">
         <div class="card-header">
             <h2 class="section-heading">Daftar Kategori &amp; Provider</h2>
@@ -22,11 +22,11 @@
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th style="width:52px;">ID</th>
+                        <th style="width:44px;">ID</th>
                         <th>Provider</th>
                         <th>Nama Kategori Seri Model</th>
-                        <th style="width:90px;">Paket</th>
-                        <th style="width:170px;">Aksi</th>
+                        <th style="width:68px;">Paket</th>
+                        <th style="width:82px;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -41,14 +41,14 @@
                                 <td colspan="2">
                                     <form action="<?= site_url('admin/kategori/' . $k['id'] . '/update') ?>" method="post" class="inline-form">
                                         <?= csrf_field() ?>
-                                        <input type="text" name="provider" value="<?= esc($k['provider']) ?>" required maxlength="100" aria-label="Provider" style="min-width:130px; flex:0.8;">
-                                        <input type="text" name="nama_kategori" value="<?= esc($k['nama_kategori']) ?>" required maxlength="150" aria-label="Nama kategori" style="min-width:180px; flex:1.5;">
+                                        <input type="text" name="provider" value="<?= esc($k['provider']) ?>" required maxlength="100" aria-label="Provider" style="flex:0.85;">
+                                        <input type="text" name="nama_kategori" value="<?= esc($k['nama_kategori']) ?>" required maxlength="150" aria-label="Nama kategori" style="flex:1.45;">
                                         <button type="submit" class="btn btn-secondary btn-sm">Simpan</button>
                                     </form>
                                 </td>
                                 <td class="cell-mono"><?= esc($k['jumlah_produk']) ?></td>
                                 <td>
-                                    <form action="<?= site_url('admin/kategori/' . $k['id'] . '/hapus') ?>" method="post" style="margin:0;" onsubmit="return confirm('Hapus kategori <?= esc($k['provider']) ?>?')">
+                                    <form action="<?= site_url('admin/kategori/' . $k['id'] . '/hapus') ?>" method="post" style="margin:0;" onsubmit="return confirm('Hapus kategori <?= esc($k['provider'], 'js') ?>?')">
                                         <?= csrf_field() ?>
                                         <button type="submit" class="btn btn-danger-ghost btn-sm" <?= (int) $k['jumlah_produk'] > 0 ? 'disabled title="Masih digunakan paket token"' : '' ?>>
                                             Hapus

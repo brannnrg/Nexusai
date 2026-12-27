@@ -11,7 +11,7 @@
     </div>
 </div>
 
-<div class="form-layout">
+<div class="form-layout form-layout-wide">
     <div class="table-wrap">
         <table class="data-table">
             <thead>

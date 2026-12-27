@@ -73,9 +73,11 @@
         }
         .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #71717A; font-weight: 600; }
         table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-        th { text-align: left; font-size: 11.5px; text-transform: uppercase; color: #71717A; padding: 10px 0; border-bottom: 1px solid #E4E4E7; }
-        td { padding: 14px 0; border-bottom: 1px solid #F4F4F5; vertical-align: top; }
-        .right { text-align: right; }
+        th { text-align: left; font-size: 11.5px; text-transform: uppercase; color: #71717A; padding: 10px 12px; border-bottom: 1px solid #E4E4E7; white-space: nowrap; }
+        td { padding: 14px 12px; border-bottom: 1px solid #F4F4F5; vertical-align: top; }
+        th:first-child, td:first-child { padding-left: 0; }
+        th:last-child, td:last-child { padding-right: 0; }
+        .right { text-align: right; white-space: nowrap; }
         .total-row { display: flex; justify-content: flex-end; gap: 32px; font-size: 16px; font-weight: 700; padding-top: 8px; }
         .key-box {
             margin-top: 22px;
