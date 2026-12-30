@@ -541,7 +541,8 @@ textarea {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 6px 8px;
 }
 
 .kpi-label {
@@ -878,6 +879,10 @@ table.data-table tbody tr:hover td {
 
 .form-layout.form-layout-wide {
     grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+.form-layout > * {
+    min-width: 0;
 }
 
 .inline-form {
@@ -1439,7 +1444,7 @@ ul.pagination li.active span {
     .form-layout,
     .form-layout.form-layout-wide,
     .about-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -1575,6 +1580,8 @@ ul.pagination li.active span {
     .filter-bar input,
     .filter-bar select {
         width: 100%;
+        flex: 0 0 auto;
+        height: 38px;
     }
 
     /* Clean Single-Column Grids & 2x2 Compact KPIs */
