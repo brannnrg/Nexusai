@@ -1576,10 +1576,12 @@ ul.pagination li.active span {
     }
 
     .toolbar input,
+    .toolbar input[type="text"],
     .toolbar select,
     .filter-bar input,
     .filter-bar select {
         width: 100%;
+        min-width: 0;
         flex: 0 0 auto;
         height: 38px;
     }
